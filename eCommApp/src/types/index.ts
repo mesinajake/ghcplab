@@ -22,7 +22,7 @@ export interface Review {
 }
 
 export interface Product {
-    id?: string;
+    id: string;
     name: string;
     price: number;
     description?: string;

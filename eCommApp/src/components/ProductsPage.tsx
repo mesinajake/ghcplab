@@ -76,13 +76,16 @@ const ProductsPage = () => {
                     <h2>Our Products</h2>
                     <div className="products-grid">
                         {products.map((product) => (
-                            <div key={product.id || product.name} className="product-card">
+                            <div key={product.id} className="product-card">
                                 {product.image && (
                                     <img
                                         src={`products/productImages/${product.image}`}
                                         alt={product.name}
                                         className="product-image"
                                         onClick={() => setSelectedProduct(product)}
+                                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedProduct(product); } }}
+                                        role="button"
+                                        tabIndex={0}
                                     />
                                 )}
                                 <div className="product-info">

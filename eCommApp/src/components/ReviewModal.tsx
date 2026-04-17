@@ -26,7 +26,7 @@ const ReviewModal = ({ product, onClose, onSubmit }: ReviewModalProps) => {
                         product.reviews.map((review, index) => (
                             <div key={index} className="review">
                                 <p><strong>{review.author}</strong> ({new Date(review.date).toLocaleDateString()}):</p>
-                                <p dangerouslySetInnerHTML={{ __html: review.comment }} />
+                                <p>{review.comment}</p>
                             </div>
                         ))
                     ) : (
@@ -35,8 +35,10 @@ const ReviewModal = ({ product, onClose, onSubmit }: ReviewModalProps) => {
                 </div>
                 <form onSubmit={handleSubmit} className="review-form">
                     <h3>Leave a Review</h3>
-                    <input type="text" name="author" placeholder="Your name" required />
-                    <textarea name="comment" placeholder="Your review" required />
+                    <label htmlFor="review-author" className="visually-hidden">Your name</label>
+                    <input id="review-author" type="text" name="author" placeholder="Your name" required />
+                    <label htmlFor="review-comment" className="visually-hidden">Your review</label>
+                    <textarea id="review-comment" name="comment" placeholder="Your review" required />
                     <button type="submit">Submit</button>
                 </form>
                 <button onClick={onClose} className="close-button">Close</button>

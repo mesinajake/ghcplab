@@ -29,7 +29,9 @@ const LoginPage = () => {
                     <h2>Admin Login</h2>
                     {/* Let's make sure we switch the default admin credentials away from 'admin'/'admin' to something more secure */}
                     <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', maxWidth: 300 }}>
+                        <label htmlFor="username" className="visually-hidden">Username</label>
                         <input
+                            id="username"
                             type="text"
                             placeholder="Username"
                             value={username}
@@ -37,7 +39,9 @@ const LoginPage = () => {
                             style={{ marginBottom: '1rem', padding: '0.5rem' }}
                             autoFocus
                         />
+                        <label htmlFor="password" className="visually-hidden">Password</label>
                         <input
+                            id="password"
                             type="password"
                             placeholder="Password"
                             value={password}
